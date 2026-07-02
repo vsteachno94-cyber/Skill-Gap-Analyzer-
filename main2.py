@@ -7,6 +7,26 @@ SMART SKILL GAP ANALYZER
 import pandas as pd
 
 # ==========================================================
+# FUNCTION : Skill Difficulty
+# ==========================================================
+
+def get_skill_difficulty(skill):
+
+    difficulty = {
+        "Python": "⭐ Easy",
+        "SQL": "⭐ Easy",
+        "Excel": "⭐ Easy",
+        "Pandas": "⭐⭐ Medium",
+        "NumPy": "⭐⭐ Medium",
+        "Power BI": "⭐⭐ Medium",
+        "Statistics": "⭐⭐⭐ Hard",
+        "Machine Learning": "⭐⭐⭐ Hard",
+        "Deep Learning": "⭐⭐⭐⭐ Expert"
+    }
+
+    return difficulty.get(skill, "Not Defined")
+
+# ==========================================================
 # STEP 1 : LOAD DATA
 # ==========================================================
 
@@ -163,6 +183,10 @@ for index, row in selected_data.iterrows():
         print(f"📂 Category   : {row['Category']}")
         print(f"⭐ Priority   : {row['Priority']}")
         print(f"⏱ Hours      : {row['Hours']}")
+
+        print(
+            f"Difficulty : {get_skill_difficulty(row['Skill'])}"
+        )
 
         week += 1
 
