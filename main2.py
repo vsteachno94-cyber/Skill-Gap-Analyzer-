@@ -46,6 +46,24 @@ selected_data = roles[
 # Remove duplicate skill entries for that role
 selected_data = selected_data.drop_duplicates(subset=["Skill"])
 
+# Priority Order
+priority_order = {
+    "High": 1,
+    "Medium": 2,
+    "Low": 3
+}
+
+# Create a temporary column for sorting
+selected_data["Priority_Number"] = (
+    selected_data["Priority"]
+    .map(priority_order)
+)
+
+# Sort according to priority
+selected_data = selected_data.sort_values(
+    by="Priority_Number"
+)
+
 if selected_data.empty:
     print("\n❌ Career not found!")
     exit()
@@ -134,26 +152,21 @@ if len(missing) == 0:
 
 else:
 
-    for i, skill in enumerate(missing, start=1):
+    week = 1
 
-        # Get complete row of this skill
-        skill_data = selected_data[
-            selected_data["Skill"] == skill
-        ].iloc[0]
+for index, row in selected_data.iterrows():
+
+    if row["Skill"] in missing:
 
         print("\n" + "-" * 40)
-        print(f"Week {i}")
-        print("-" * 40)
+        print(f"Week {week}")
 
-        print(f"Skill      : {skill}")
-        print(f"Category   : {skill_data['Category']}")
-        print(f"Priority   : {skill_data['Priority']}")
-        print(f"Hours      : {skill_data['Hours']}")
+        print(f"📘 Skill      : {row['Skill']}")
+        print(f"📂 Category   : {row['Category']}")
+        print(f"⭐ Priority   : {row['Priority']}")
+        print(f"⏱ Hours      : {row['Hours']}")
 
-        # Show learning resource
-        print(
-            f"Resource   : {resources.get(skill, 'Search on Google')}"
-        )
+        week += 1
 
 # ==========================================================
 # STEP 7 : STUDY TIME ESTIMATOR
