@@ -1,0 +1,297 @@
+
+"""
+SMART SKILL GAP ANALYZER
+------------------------
+"""
+
+import pandas as pd
+
+# ==========================================================
+# STEP 1 : LOAD DATA
+# ==========================================================
+# This reads the CSV file containing all roles/skills/hours.
+# Expected columns: "Role", "Skill", "Hours"
+
+roles = pd.read_csv("data/roles.csv")
+
+# Clean up whitespace so "Python " and "Python" aren't treated as different values
+roles["Role"] = roles["Role"].str.strip()
+roles["Skill"] = roles["Skill"].str.strip()
+
+print("=" * 50)
+print("SMART SKILL GAP ANALYZER")
+print("=" * 50)
+
+
+# ==========================================================
+# STEP 2 : SHOW AVAILABLE CAREER ROLES
+# ==========================================================
+career_roles = sorted(roles["Role"].unique())
+
+print("\nAvailable Career Roles:\n")
+for i, role in enumerate(career_roles, start=1):
+    print(f"{i}. {role}")
+
+
+# ==========================================================
+# STEP 3 : ASK USER TO PICK A CAREER
+# ==========================================================
+selected_role = input("\nEnter Career Name: ").strip()
+
+# Filter the dataset down to only rows matching the chosen role
+selected_data = roles[
+    roles["Role"].str.lower() == selected_role.lower()
+]
+
+# Remove duplicate skill entries for that role
+selected_data = selected_data.drop_duplicates(subset=["Skill"])
+
+if selected_data.empty:
+    print("\n❌ Career not found!")
+    exit()
+
+# ==========================================================
+# STEP 4 : ASK USER FOR THEIR CURRENT SKILLS
+# ==========================================================
+user_input = input("\nEnter your skills (comma separated): ")
+
+user_skills = [
+    skill.strip().lower()
+    for skill in user_input.split(",")
+]
+
+
+# ==========================================================
+# STEP 5 : COMPARE USER SKILLS VS REQUIRED SKILLS
+# ==========================================================
+print("\n" + "=" * 50)
+print("RESULT")
+print("=" * 50)
+
+matched = []
+missing = []
+remaining_hours = 0
+
+for index, row in selected_data.iterrows():
+    skill = row["Skill"]
+    hours = int(row["Hours"])
+
+    if skill.lower() in user_skills:
+        if skill not in matched:
+            matched.append(skill)
+    else:
+        if skill not in missing:
+            missing.append(skill)
+            remaining_hours += hours
+
+# --- Print matched skills ---
+print("\nMatched Skills:\n")
+for skill in matched:
+    print("✔", skill)
+
+# --- Print missing skills ---
+print("\nMissing Skills:\n")
+for skill in missing:
+    print("❌", skill)
+
+# --- Calculate match percentage ---
+total_skills = len(selected_data)
+matched_count = len(matched)
+percentage = (matched_count / total_skills) * 100
+
+print("\n" + "-" * 50)
+print(f"Skill Match       : {percentage:.2f}%")
+print(f"Matched Skills    : {matched_count}")
+print(f"Missing Skills    : {len(missing)}")
+print("-" * 50)
+
+
+# ==========================================================
+# PERSONALIZED LEARNING ROADMAP
+# ==========================================================
+
+print("\n" + "=" * 50)
+print("PERSONALIZED LEARNING ROADMAP")
+print("=" * 50)
+
+# Dictionary for learning resources
+resources = {
+    "Python": "Python Official Docs",
+    "SQL": "W3Schools SQL",
+    "Statistics": "Khan Academy",
+    "NumPy": "NumPy Documentation",
+    "Pandas": "Pandas Documentation",
+    "Machine Learning": "Andrew Ng ML Course",
+    "Deep Learning": "DeepLearning.AI",
+    "Power BI": "Microsoft Learn",
+    "Excel": "Microsoft Excel Learn"
+}
+
+if len(missing) == 0:
+
+    print("🎉 Congratulations!")
+    print("You already have all required skills.")
+
+else:
+
+    for i, skill in enumerate(missing, start=1):
+
+        # Get complete row of this skill
+        skill_data = selected_data[
+            selected_data["Skill"] == skill
+        ].iloc[0]
+
+        print("\n" + "-" * 40)
+        print(f"Week {i}")
+        print("-" * 40)
+
+        print(f"Skill      : {skill}")
+        print(f"Category   : {skill_data['Category']}")
+        print(f"Priority   : {skill_data['Priority']}")
+        print(f"Hours      : {skill_data['Hours']}")
+
+        # Show learning resource
+        print(
+            f"Resource   : {resources.get(skill, 'Search on Google')}"
+        )
+
+# ==========================================================
+# STEP 7 : STUDY TIME ESTIMATOR
+# ==========================================================
+print("\n" + "=" * 50)
+print("STUDY TIME ESTIMATOR")
+print("=" * 50)
+
+while True:
+    try:
+        study_hours = int(input("How many hours can you study per day? "))
+
+        if study_hours <= 0:
+            print("❌ Please enter a number greater than 0.")
+            continue
+
+        break
+    except ValueError:
+        print("❌ Please enter numbers only.")
+
+estimated_days = remaining_hours / study_hours
+estimated_weeks = estimated_days / 7
+estimated_months = estimated_days / 30
+
+print("\n" + "-" * 50)
+print(f"Remaining Study Hours : {remaining_hours}")
+print(f"Daily Study Hours     : {study_hours}")
+print(f"Estimated Days        : {estimated_days:.1f}")
+print(f"Estimated Weeks       : {estimated_weeks:.1f}")
+print(f"Estimated Months      : {estimated_months:.1f}")
+
+
+# ==========================================================
+# STEP 8 : PROGRESS TRACKER
+# ==========================================================
+
+print("\n" + "=" * 50)
+print("PROGRESS TRACKER")
+print("=" * 50)
+
+# Ask user for completed skills
+completed_input = input(
+    "\nEnter completed skills (comma separated): "
+)
+
+# Convert input into a list
+completed_skills = [
+    skill.strip().lower()
+    for skill in completed_input.split(",")
+]
+
+# Add previously matched skills automatically
+for skill in matched:
+
+    if skill.lower() not in completed_skills:
+        completed_skills.append(skill.lower())
+
+# Create empty lists
+completed = []
+remaining = []
+
+remaining_hours_progress = 0
+
+# ----------------------------------------------------------
+# Compare completed skills with required skills
+# ----------------------------------------------------------
+for index, row in selected_data.iterrows():
+
+    skill = row["Skill"]
+    hours = int(row["Hours"])
+
+    if skill.lower() in completed_skills:
+
+        completed.append(skill)
+
+    else:
+
+        remaining.append(skill)
+        remaining_hours_progress += hours
+
+# ----------------------------------------------------------
+# Display Completed Skills
+# ----------------------------------------------------------
+print("\nCompleted Skills:\n")
+
+if len(completed) == 0:
+
+    print("No completed skills.")
+
+else:
+
+    for skill in completed:
+        print("✔", skill)
+
+# ----------------------------------------------------------
+# Display Remaining Skills
+# ----------------------------------------------------------
+print("\nRemaining Skills:\n")
+
+if len(remaining) == 0:
+
+    print("No remaining skills.")
+
+else:
+
+    for skill in remaining:
+        print("❌", skill)
+
+# ----------------------------------------------------------
+# Calculate Progress
+# ----------------------------------------------------------
+progress = (len(completed) / total_skills) * 100
+
+# ----------------------------------------------------------
+# Display Progress Summary
+# ----------------------------------------------------------
+print("\n" + "-" * 50)
+print("PROGRESS SUMMARY")
+print("-" * 50)
+
+print(f"Overall Progress : {progress:.2f}%")
+print(f"Completed Skills : {len(completed)} / {total_skills}")
+print(f"Remaining Skills : {len(remaining)} / {total_skills}")
+print(f"Remaining Hours  : {remaining_hours_progress}")
+
+# ----------------------------------------------------------
+# Progress Bar
+# ----------------------------------------------------------
+bar_length = 20
+filled = int(progress / 100 * bar_length)
+
+progress_bar = "█" * filled + "░" * (bar_length - filled)
+
+print(f"\nProgress : [{progress_bar}] {progress:.1f}%")
+
+# ----------------------------------------------------------
+# End Message
+# ----------------------------------------------------------
+print("\n" + "=" * 50)
+print("Thank you for using Smart Skill Gap Analyzer!")
+print("=" * 50)

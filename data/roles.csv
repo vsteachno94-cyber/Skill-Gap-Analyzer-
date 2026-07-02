@@ -1,0 +1,24 @@
+Role,Skill,Category,Hours,Priority
+AI Engineer,Python,Programming,40,High
+AI Engineer,Statistics,Mathematics,30,High
+AI Engineer,NumPy,Library,15,Medium
+AI Engineer,Pandas,Library,20,Medium
+AI Engineer,Machine Learning,Core AI,60,High
+AI Engineer,Scikit-learn,Library,20,High
+AI Engineer,Deep Learning,Core AI,70,High
+AI Engineer,TensorFlow,Framework,35,Medium
+AI Engineer,PyTorch,Framework,35,Medium
+AI Engineer,NLP,Core AI,40,Medium
+AI Engineer,Computer Vision,Core AI,45,Medium
+AI Engineer,Git,Tool,10,Low
+AI Engineer,Docker,Deployment,20,Medium
+AI Engineer,SQL,Database,25,Medium
+
+Data Scientist,Python,Programming,40,High
+Data Scientist,Statistics,Mathematics,35,High
+Data Scientist,SQL,Database,30,High
+Data Scientist,Pandas,Library,20,High
+Data Scientist,NumPy,Library,20,High
+Data Scientist,Machine Learning,Core AI,60,High
+Data Scientist,Power BI,Visualization,25,Medium
+Data Scientist,Excel,Tool,15,Medium
