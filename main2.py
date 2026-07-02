@@ -9,8 +9,6 @@ import pandas as pd
 # ==========================================================
 # STEP 1 : LOAD DATA
 # ==========================================================
-# This reads the CSV file containing all roles/skills/hours.
-# Expected columns: "Role", "Skill", "Hours"
 
 roles = pd.read_csv("data/roles.csv")
 
@@ -198,6 +196,15 @@ print(f"Estimated Days        : {estimated_days:.1f}")
 print(f"Estimated Weeks       : {estimated_weeks:.1f}")
 print(f"Estimated Months      : {estimated_months:.1f}")
 
+# ==========================================================
+# FUNCTION : Career Readiness Score
+# ==========================================================
+
+def calculate_readiness(skill_match, progress):
+
+    score = (skill_match + progress) / 2
+
+    return score
 
 # ==========================================================
 # STEP 8 : PROGRESS TRACKER
@@ -292,6 +299,36 @@ print(f"Completed Skills : {len(completed)} / {total_skills}")
 print(f"Remaining Skills : {len(remaining)} / {total_skills}")
 print(f"Remaining Hours  : {remaining_hours_progress}")
 
+# ==========================================================
+# CAREER READINESS REPORT
+# ==========================================================
+
+readiness_score = calculate_readiness(
+    percentage,
+    progress
+)
+
+print("\n" + "=" * 50)
+print("CAREER READINESS REPORT")
+print("=" * 50)
+
+print(f"Skill Match       : {percentage:.2f}%")
+print(f"Learning Progress : {progress:.2f}%")
+print(f"Readiness Score   : {readiness_score:.2f}%")
+
+print()
+
+if readiness_score >= 80:
+
+    print("🟢 Status : Job Ready")
+
+elif readiness_score >= 60:
+
+    print("🟡 Status : Intermediate")
+
+else:
+
+    print("🔴 Status : Beginner")
 # ----------------------------------------------------------
 # Progress Bar
 # ----------------------------------------------------------
