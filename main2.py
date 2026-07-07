@@ -1,10 +1,12 @@
-
 """
 SMART SKILL GAP ANALYZER
 ------------------------
 """
 
 import pandas as pd
+from datetime import date
+
+from user_manager import load_users, find_user, save_user
 
 # ==========================================================
 # FUNCTION : Skill Difficulty
@@ -32,6 +34,9 @@ def get_skill_difficulty(skill):
 
 roles = pd.read_csv("data/roles.csv")
 
+# Load all saved users
+users = load_users()
+
 # Clean up whitespace so "Python " and "Python" aren't treated as different values
 roles["Role"] = roles["Role"].str.strip()
 roles["Skill"] = roles["Skill"].str.strip()
@@ -39,6 +44,19 @@ roles["Skill"] = roles["Skill"].str.strip()
 print("=" * 50)
 print("SMART SKILL GAP ANALYZER")
 print("=" * 50)
+
+# ==========================================================
+# USER LOGIN
+# ==========================================================
+
+username = input("\nEnter Username : ").strip()
+
+user = find_user(users, username)
+
+if user.empty:
+    print("✨ New User")
+else:
+    print(f"👋 Welcome Back {username}")
 
 
 # ==========================================================
@@ -172,23 +190,23 @@ else:
 
     week = 1
 
-for index, row in selected_data.iterrows():
+    for index, row in selected_data.iterrows():
 
-    if row["Skill"] in missing:
+        if row["Skill"] in missing:
 
-        print("\n" + "-" * 40)
-        print(f"Week {week}")
+            print("\n" + "-" * 40)
+            print(f"Week {week}")
 
-        print(f"📘 Skill      : {row['Skill']}")
-        print(f"📂 Category   : {row['Category']}")
-        print(f"⭐ Priority   : {row['Priority']}")
-        print(f"⏱ Hours      : {row['Hours']}")
+            print(f"📘 Skill      : {row['Skill']}")
+            print(f"📂 Category   : {row['Category']}")
+            print(f"⭐ Priority   : {row['Priority']}")
+            print(f"⏱ Hours      : {row['Hours']}")
 
-        print(
-            f"Difficulty : {get_skill_difficulty(row['Skill'])}"
-        )
+            print(
+                f"Difficulty : {get_skill_difficulty(row['Skill'])}"
+            )
 
-        week += 1
+            week += 1
 
 # ==========================================================
 # STEP 7 : STUDY TIME ESTIMATOR
@@ -344,15 +362,34 @@ print()
 
 if readiness_score >= 80:
 
+    status = "Job Ready"
     print("🟢 Status : Job Ready")
 
 elif readiness_score >= 60:
 
+    status = "Intermediate"
     print("🟡 Status : Intermediate")
 
 else:
 
+    status = "Beginner"
     print("🔴 Status : Beginner")
+
+# ----------------------------------------------------------
+# Save this user's result into users.csv
+# ----------------------------------------------------------
+save_user(
+    username=username,
+    career=selected_role,
+    skill_match=round(percentage, 2),
+    progress=round(progress, 2),
+    remaining_hours=remaining_hours_progress,
+    status=status,
+    date=date.today()
+)
+
+print("\n💾 Your progress has been saved!")
+
 # ----------------------------------------------------------
 # Progress Bar
 # ----------------------------------------------------------
@@ -369,6 +406,10 @@ print(f"\nProgress : [{progress_bar}] {progress:.1f}%")
 print("\n" + "=" * 50)
 print("Thank you for using Smart Skill Gap Analyzer!")
 print("=" * 50)
+
+#-----------------------------------------------------------
+# Comparision with other courses 
+#------------------------------------------------------------
 
 print("\n" + "=" * 50)
 print("CAREER COMPARISON")
