@@ -369,3 +369,78 @@ print(f"\nProgress : [{progress_bar}] {progress:.1f}%")
 print("\n" + "=" * 50)
 print("Thank you for using Smart Skill Gap Analyzer!")
 print("=" * 50)
+
+print("\n" + "=" * 50)
+print("CAREER COMPARISON")
+print("=" * 50)
+
+second_role = input(
+    "\nEnter another career to compare: "
+).strip()
+
+second_data = roles[
+    roles["Role"].str.lower() == second_role.lower()
+]
+
+second_data = second_data.drop_duplicates(
+    subset=["Skill"]
+)
+
+if second_data.empty:
+
+    print("\nCareer not found!")
+
+    exit()
+
+first_skills = set(selected_data["Skill"])
+
+second_skills = set(second_data["Skill"])
+
+common = sorted(first_skills & second_skills)
+only_first = sorted(first_skills - second_skills)
+
+only_second = sorted(second_skills - first_skills)
+
+print("\n" + "-" * 50)
+
+print(f"\nCommon Skills ({len(common)})\n")
+
+for skill in common:
+
+    print("✔", skill)
+
+print(f"\nOnly {selected_role}\n")
+
+for skill in only_first:
+
+    print("✔", skill)
+
+print(f"\nOnly {second_role}\n")
+
+for skill in only_second:
+
+    print("✔", skill)
+
+    hours_first = selected_data["Hours"].sum()
+
+hours_second = second_data["Hours"].sum()
+
+print("\n" + "-" * 50)
+
+print(f"{selected_role} Hours : {hours_first}")
+
+print(f"{second_role} Hours : {hours_second}")
+
+print("\nRecommendation\n")
+
+if hours_first < hours_second:
+
+    print(f"{selected_role} requires less study time.")
+
+elif hours_second < hours_first:
+
+    print(f"{second_role} requires less study time.")
+
+else:
+
+    print("Both careers require similar study time.")
