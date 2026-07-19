@@ -53,10 +53,45 @@ username = input("\nEnter Username : ").strip()
 
 user = find_user(users, username)
 
+# This will control whether Step 3 asks for a career name or not
+skip_career_input = False
+
 if user.empty:
+
     print("✨ New User")
+
 else:
-    print(f"👋 Welcome Back {username}")
+
+    print("\n" + "=" * 50)
+    print("WELCOME BACK")
+    print("=" * 50)
+
+    last_record = user.iloc[-1]
+
+    print(f"Username : {last_record['Username']}")
+    print(f"Career   : {last_record['Career']}")
+    print(f"Progress : {last_record['Progress']}%")
+
+    print("\n" + "-" * 35)
+    print("1. Continue Previous Career")
+    print("2. Start New Analysis")
+    print("3. Exit")
+    print("-" * 35)
+
+    choice = input("\nEnter Choice : ")
+
+if choice == "1":
+
+    selected_role = user.iloc[0]["Career"]
+
+    print("\n✅ Previous Career Loaded")
+    print(f"Career : {selected_role}")
+
+else:
+
+    print("\nThank you for using Smart Skill Gap Analyzer!")
+
+    exit()
 
 
 # ==========================================================
@@ -69,10 +104,18 @@ for i, role in enumerate(career_roles, start=1):
     print(f"{i}. {role}")
 
 
-# ==========================================================
-# STEP 3 : ASK USER TO PICK A CAREER
-# ==========================================================
-selected_role = input("\nEnter Career Name: ").strip()
+# -----------------------------
+# User Select Career
+# -----------------------------
+
+# If this is a new user, ask for career.
+# If "Continue Previous Career" was selected,
+# selected_role is already loaded.
+if 'selected_role' not in locals():
+
+    selected_role = input(
+        "\nEnter Career Name: "
+    ).strip()
 
 # Filter the dataset down to only rows matching the chosen role
 selected_data = roles[
