@@ -13,7 +13,6 @@ AI Engineer,Computer Vision,Core AI,45,Medium
 AI Engineer,Git,Tool,10,Low
 AI Engineer,Docker,Deployment,20,Medium
 AI Engineer,SQL,Database,25,Medium
-
 Data Scientist,Python,Programming,40,High
 Data Scientist,Statistics,Mathematics,35,High
 Data Scientist,SQL,Database,30,High
@@ -22,3 +21,76 @@ Data Scientist,NumPy,Library,20,High
 Data Scientist,Machine Learning,Core AI,60,High
 Data Scientist,Power BI,Visualization,25,Medium
 Data Scientist,Excel,Tool,15,Medium
+Data Analyst,Excel,Tool,20,High
+Data Analyst,SQL,Database,30,High
+Data Analyst,Python,Programming,25,Medium
+Data Analyst,Power BI,Visualization,30,High
+Data Analyst,Tableau,Visualization,25,Medium
+Data Analyst,Statistics,Mathematics,25,Medium
+Data Analyst,Pandas,Library,15,Medium
+Data Analyst,Data Cleaning,Core Skill,15,High
+ML Engineer,Python,Programming,40,High
+ML Engineer,Machine Learning,Core AI,60,High
+ML Engineer,Deep Learning,Core AI,60,High
+ML Engineer,Scikit-learn,Library,20,High
+ML Engineer,TensorFlow,Framework,40,High
+ML Engineer,PyTorch,Framework,40,High
+ML Engineer,MLOps,Deployment,35,High
+ML Engineer,Docker,Deployment,25,Medium
+ML Engineer,Kubernetes,Deployment,30,Medium
+ML Engineer,SQL,Database,20,Medium
+ML Engineer,Git,Tool,10,Low
+ML Engineer,Model Deployment,Core AI,30,High
+Software Engineer,Python,Programming,35,High
+Software Engineer,Java,Programming,35,High
+Software Engineer,Data Structures,Core Skill,40,High
+Software Engineer,Algorithms,Core Skill,40,High
+Software Engineer,Git,Tool,10,Medium
+Software Engineer,SQL,Database,20,Medium
+Software Engineer,System Design,Core Skill,45,High
+Software Engineer,REST APIs,Backend,20,Medium
+Software Engineer,OOP Concepts,Core Skill,20,High
+Software Engineer,Testing,Core Skill,15,Medium
+Cloud Engineer,AWS,Cloud Platform,40,High
+Cloud Engineer,Azure,Cloud Platform,35,Medium
+Cloud Engineer,Linux,Operating System,25,High
+Cloud Engineer,Docker,Deployment,25,High
+Cloud Engineer,Kubernetes,Deployment,35,High
+Cloud Engineer,Networking,Core Skill,30,High
+Cloud Engineer,Terraform,Tool,25,Medium
+Cloud Engineer,CI/CD,DevOps,25,High
+Cloud Engineer,Python,Programming,20,Medium
+Cloud Engineer,Bash Scripting,Tool,15,Medium
+DevOps Engineer,Linux,Operating System,30,High
+DevOps Engineer,Docker,Deployment,25,High
+DevOps Engineer,Kubernetes,Deployment,35,High
+DevOps Engineer,CI/CD,DevOps,30,High
+DevOps Engineer,AWS,Cloud Platform,35,High
+DevOps Engineer,Terraform,Tool,25,Medium
+DevOps Engineer,Bash Scripting,Tool,20,Medium
+DevOps Engineer,Python,Programming,20,Medium
+DevOps Engineer,Monitoring Tools,Core Skill,20,Medium
+Full Stack Developer,HTML,Frontend,10,High
+Full Stack Developer,CSS,Frontend,10,High
+Full Stack Developer,JavaScript,Frontend,30,High
+Full Stack Developer,React,Frontend,30,High
+Full Stack Developer,Node.js,Backend,30,High
+Full Stack Developer,Express.js,Backend,20,Medium
+Full Stack Developer,MongoDB,Database,20,Medium
+Full Stack Developer,SQL,Database,20,Medium
+Full Stack Developer,Git,Tool,10,Medium
+Full Stack Developer,REST APIs,Backend,20,High
+Business Analyst,Excel,Tool,20,High
+Business Analyst,SQL,Database,25,High
+Business Analyst,Power BI,Visualization,25,High
+Business Analyst,Communication,Soft Skill,15,High
+Business Analyst,Requirement Gathering,Core Skill,20,High
+Business Analyst,Statistics,Mathematics,15,Medium
+Business Analyst,Business Process Modeling,Core Skill,20,Medium
+Cybersecurity Analyst,Networking,Core Skill,30,High
+Cybersecurity Analyst,Linux,Operating System,25,High
+Cybersecurity Analyst,Ethical Hacking,Core Skill,40,High
+Cybersecurity Analyst,Security Tools,Tool,30,High
+Cybersecurity Analyst,Python,Programming,20,Medium
+Cybersecurity Analyst,Cryptography,Core Skill,25,Medium
+Cybersecurity Analyst,Incident Response,Core Skill,25,High

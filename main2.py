@@ -80,18 +80,24 @@ else:
 
     choice = input("\nEnter Choice : ")
 
-if choice == "1":
+    # Fixed (Day 18): this block now sits INSIDE the "else" branch,
+    # so it only runs for EXISTING users. New users skip it entirely
+    # and continue straight to Step 2 below.
+    if choice == "1":
 
-    selected_role = user.iloc[0]["Career"]
+        selected_role = user.iloc[0]["Career"]
 
-    print("\n✅ Previous Career Loaded")
-    print(f"Career : {selected_role}")
+        print("\n✅ Previous Career Loaded")
+        print(f"Career : {selected_role}")
 
-else:
+    elif choice == "2":
 
-    print("\nThank you for using Smart Skill Gap Analyzer!")
+        print("\nStarting a new analysis...")
 
-    exit()
+    else:
+
+        print("\nThank you for using Smart Skill Gap Analyzer!")
+        exit()
 
 
 # ==========================================================
@@ -108,9 +114,9 @@ for i, role in enumerate(career_roles, start=1):
 # User Select Career
 # -----------------------------
 
-# If this is a new user, ask for career.
-# If "Continue Previous Career" was selected,
-# selected_role is already loaded.
+# If this is a new user, or an existing user chose "Start New
+# Analysis", ask for career. If "Continue Previous Career" was
+# selected, selected_role is already loaded above.
 if 'selected_role' not in locals():
 
     selected_role = input(
@@ -370,6 +376,9 @@ else:
 # ----------------------------------------------------------
 # Calculate Progress
 # ----------------------------------------------------------
+# NOTE (Day 18): This is the user's LEARNING PROGRESS
+# (skills completed so far), which is different from
+# "percentage" above (skills they already knew at the start).
 progress = (len(completed) / total_skills) * 100
 
 # ----------------------------------------------------------
@@ -421,6 +430,8 @@ else:
 # ----------------------------------------------------------
 # Save this user's result into users.csv
 # ----------------------------------------------------------
+# NOTE (Day 18): progress=progress (i.e. skills COMPLETED),
+# NOT percentage (skills already known at the start).
 save_user(
     username=username,
     career=selected_role,
@@ -428,7 +439,7 @@ save_user(
     progress=round(progress, 2),
     remaining_hours=remaining_hours_progress,
     status=status,
-    date=date.today()
+    date=str(date.today())
 )
 
 print("\n💾 Your progress has been saved!")
@@ -443,15 +454,84 @@ progress_bar = "█" * filled + "░" * (bar_length - filled)
 
 print(f"\nProgress : [{progress_bar}] {progress:.1f}%")
 
+# ==========================================================
+# DAY 20 : FINAL CAREER SUMMARY
+# ==========================================================
+
+print("\n" + "=" * 50)
+print("FINAL CAREER SUMMARY")
+print("=" * 50)
+
+# ----------------------------------------------------------
+# USER INFORMATION
+# ----------------------------------------------------------
+
+print(f"\nUsername       : {username}")
+print(f"Career         : {selected_role}")
+
+# ----------------------------------------------------------
+# SKILL INFORMATION
+# ----------------------------------------------------------
+
+print(f"\nSkill Match    : {percentage:.2f}%")
+print(f"Learning       : {progress:.2f}%")
+
+print(
+    f"\nCompleted      : "
+    f"{len(completed)} / {len(selected_data)}"
+)
+
+print(
+    f"Remaining      : "
+    f"{len(remaining)}"
+)
+
+# ----------------------------------------------------------
+# STUDY INFORMATION
+# ----------------------------------------------------------
+
+print(f"\nStudy Hours    : {remaining_hours_progress}")
+print(f"Daily Study    : {study_hours} hours")
+
+# ----------------------------------------------------------
+# READINESS STATUS
+# ----------------------------------------------------------
+
+print(f"\nReadiness      : {status}")
+
+# ----------------------------------------------------------
+# TOP SKILLS TO LEARN
+# ----------------------------------------------------------
+
+print("\nTop Skills to Learn:")
+
+if len(remaining) == 0:
+
+    print("🎉 You have completed all required skills!")
+
+else:
+
+    # Show up to 3 remaining skills
+    top_skills = remaining[:3]
+
+    for i, skill in enumerate(top_skills, start=1):
+
+        print(f"{i}. {skill}")
+
+# ----------------------------------------------------------
+# END OF SUMMARY
+# ----------------------------------------------------------
+
+print("\n" + "=" * 50)
+
 # ----------------------------------------------------------
 # End Message
 # ----------------------------------------------------------
-print("\n" + "=" * 50)
 print("Thank you for using Smart Skill Gap Analyzer!")
 print("=" * 50)
 
 #-----------------------------------------------------------
-# Comparision with other courses 
+# Comparision with other courses
 #------------------------------------------------------------
 
 print("\n" + "=" * 50)
