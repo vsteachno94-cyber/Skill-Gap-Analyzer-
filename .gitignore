@@ -1,0 +1,12 @@
+# Python & Virtual Environment
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# IDE & OS
+.vscode/
+.DS_Store
+Thumbs.db
+*.bak*
